@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FINAL BOSS UI</title>
+<title>games yay</title>
 
 <style>
 :root{
@@ -156,8 +156,67 @@ body.light{
   --bg:#f5f5f5;
   --text:#111;
 }
+
+/* ---------- GAME BADGE ---------- */
+
+.gameBadge{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:9999;
+}
+
+.gameIcon{
+  width:90px;
+  height:90px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:.25s ease;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.gameIcon:hover{
+  transform:scale(1.1) rotate(3deg);
+  filter:brightness(1.2);
+}
+
+.gameIcon:active{
+  transform:scale(.9);
+}
+
+.gamePanel{
+  margin-top:10px;
+  padding:14px;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(15px);
+  border-radius:16px;
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:.25s;
+  text-align:center;
+  min-width:180px;
+}
+
+.gamePanel.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.gamePanel button{
+  margin-top:8px;
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:var(--accent);
+  color:black;
+  font-weight:bold;
+}
 </style>
 </head>
+
 <body>
 
 <div class="progress"></div>
@@ -186,6 +245,15 @@ body.light{
   <button onclick="document.body.classList.toggle('light')">Toggle Theme</button>
 </div>
 
+<!-- GAME BADGE -->
+<div class="gameBadge">
+  <img src="5e702d1f-083e-4a4e-b5de-f518ca0bf2cb.png" class="gameIcon" id="gameIcon">
+  <div class="gamePanel" id="gamePanel">
+    <div>Dalgona Candy Honeycomb Cookie</div>
+    <button id="fullscreenBtn">Fullscreen</button>
+  </div>
+</div>
+
 <canvas id="particles"></canvas>
 
 <script>
@@ -197,7 +265,7 @@ window.addEventListener("scroll",()=>{
 });
 
 /* Typing */
-let text="Welcome To The Final Boss UI.";
+let text="Welcome to games u can play in school lol.";
 let i=0;
 function type(){
   if(i<text.length){
@@ -294,8 +362,21 @@ function animate(){
   requestAnimationFrame(animate);
 }
 animate();
+
+/* Game badge toggle */
+const icon=document.getElementById("gameIcon");
+const panel=document.getElementById("gamePanel");
+icon.onclick=()=>panel.classList.toggle("show");
+
+/* Fullscreen */
+document.getElementById("fullscreenBtn").onclick=()=>{
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen();
+  }else{
+    document.exitFullscreen();
+  }
+};
 </script>
 
 </body>
 </html>
-
